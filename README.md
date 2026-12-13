@@ -14,6 +14,14 @@ Third-party integration in this two-setting structure:
 
 The two settings use different dependency stacks and must be run in separate conda environments.
 
+## Updates
+
+- **December 2026** — Fixed the follower's soft Q-iteration update in the DiscreteToy experiments under `markov_game`.
+  Because the follower observes the leader's action, the update now computes the soft value over follower actions
+  for each leader action before taking the expectation over the leader's policy.
+  Results from the corrected implementation may differ from the DiscreteToy results reported in the paper.
+  However, the main conclusions of the paper remain unchanged.
+
 ## Method and Paper
 
 Reference paper:
