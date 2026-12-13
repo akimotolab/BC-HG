@@ -92,7 +92,7 @@ class SoftQIteration(RLAlgorithm):
                             self.env_spec.get_input_for('leader', 'policy', obs=next_state)
                         )[1]['probs']
                         reward = self.reward_fn(s, a_l, a_f)
-                        next_val = self.soft_value_operator(torch.matmul(next_a_l_probs, Q_prev[next_state]))
+                        next_val = torch.matmul(next_a_l_probs, self.soft_value_operator(Q_prev[next_state]))
                         Q_new[s, a_l, a_f] = reward + self._discount * next_val
             self.Q = Q_new
             max_diff = torch.max(torch.abs(self.Q - Q_prev)).item()
