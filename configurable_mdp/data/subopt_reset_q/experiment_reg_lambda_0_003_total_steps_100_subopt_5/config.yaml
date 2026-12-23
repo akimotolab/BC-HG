@@ -44,7 +44,7 @@ upper_optimisation:
   sarsa_alpha: [0.1, 0.3, 0.5, 0.7, 0.9, 1.0]  # Grid search
   sarsa_start_itr: 1
   # Bilevel opt params
-  num_envs: 2
+  num_envs: 1
   num_total_steps: 100
   num_outer_iter: 10_000
   oracle_total_steps: 10_000
